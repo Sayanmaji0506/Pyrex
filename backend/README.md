@@ -1,11 +1,29 @@
-# Pyrex Backend
+# Pyrex Backend (FastAPI)
 
-Backend service for the Pyrex project.
+FastAPI + SQLAlchemy + SQLite backend powering **Pyrex**, a gamified Python learning platform.
 
-## Overview
+## Architecture
 
-This directory is reserved for the Pyrex backend application, APIs, and server-side configuration.
+- `main.py` — FastAPI application, CORS setup, auth/curriculum/lesson endpoints
+- `models.py` — SQLAlchemy ORM models (`User`, `Module`, `Lesson`, `UserProgress`)
+- `schemas.py` — Pydantic v2 request/response schemas
+- `auth.py` — `bcrypt` password hashing and `HS256` JWT helpers
+- `database.py` — SQLite engine and session dependency (`get_db`)
+- `sandbox.py` — AST-validated isolated subprocess runner for beginner Python code
+- `seed.py` — Idempotent 4-chapter Python RPG curriculum seeder
 
-## Getting Started
+## Local Setup
 
-Setup instructions and environment configuration will be added once the backend stack is initialized.
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+
+Run tests:
+
+```bash
+pytest -v
+```
